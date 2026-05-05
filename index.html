@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Развёртка прямоугольного параллелепипеда — 5 класс</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #eef4ff, #f8fbff);
+      color: #1f2937;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 34px;
+      margin-bottom: 10px;
+      color: #1d4ed8;
+    }
+
+    .subtitle {
+      font-size: 20px;
+      line-height: 1.5;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+      font-size: 26px;
+      margin-bottom: 16px;
+      color: #1d4ed8;
+    }
+
+    h3 {
+      font-size: 22px;
+      margin: 18px 0 10px;
+      color: #0f172a;
+    }
+
+    p, li {
+      font-size: 19px;
+      line-height: 1.55;
+    }
+
+    ul {
+      margin-left: 24px;
+    }
+
+    .important {
+      background: #fff7ed;
+      border: 2px solid #fdba74;
+      border-radius: 18px;
+      padding: 16px;
+      margin: 16px 0;
+      font-size: 19px;
+    }
+
+    .formula-box {
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      border-radius: 18px;
+      padding: 16px;
+      margin: 14px 0;
+      font-size: 22px;
+      font-weight: 800;
+      text-align: center;
+      color: #1e3a8a;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 17px;
+      cursor: pointer;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      background: #bfdbfe;
+    }
+
+    button.active {
+      background: #2563eb;
+      color: white;
+    }
+
+    .visual-zone {
+      min-height: 680px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scene-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 330px;
+      perspective: 900px;
+      margin-bottom: 14px;
+    }
+
+    .cuboid {
+      width: 210px;
+      height: 140px;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(-18deg) rotateY(28deg);
+      transition: transform 0.6s ease;
+      margin-top: 40px;
+    }
+
+    .cuboid.auto {
+      animation: rotateBox 8s linear infinite;
+    }
+
+    @keyframes rotateBox {
+      from { transform: rotateX(-18deg) rotateY(0deg); }
+      to { transform: rotateX(-18deg) rotateY(360deg); }
+    }
+
+    .face3d {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #1f2937;
+      font-size: 19px;
+      font-weight: 800;
+      text-align: center;
+      color: #111827;
+      opacity: 0.95;
+      backface-visibility: visible;
+    }
+
+    .front { width: 210px; height: 140px; background: #bfdbfe; transform: translateZ(70px); }
+    .back { width: 210px; height: 140px; background: #bfdbfe; transform: rotateY(180deg) translateZ(70px); }
+    .right { width: 140px; height: 140px; background: #fecaca; transform: rotateY(90deg) translateZ(140px); }
+    .left { width: 140px; height: 140px; background: #fecaca; transform: rotateY(-90deg) translateZ(70px); }
+    .top { width: 210px; height: 140px; background: #bbf7d0; transform: rotateX(90deg) translateZ(70px); }
+    .bottom { width: 210px; height: 140px; background: #bbf7d0; transform: rotateX(-90deg) translateZ(70px); }
+
+    .net-area, .surface-area, .volume-area {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      min-height: 390px;
+      margin-top: 10px;
+    }
+
+    .net {
+      display: grid;
+      grid-template-columns: 120px 180px 120px 180px;
+      grid-template-rows: 90px 120px 90px;
+      gap: 0;
+      transform: scale(1.05);
+    }
+
+    .net-face {
+      border: 3px solid #1f2937;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      padding: 8px;
+      cursor: pointer;
+      position: relative;
+      transition: 0.2s;
+    }
+
+    .net-face:hover {
+      transform: scale(1.03);
+      z-index: 10;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+    }
+
+    .n-front { grid-column: 2; grid-row: 2; background: #bfdbfe; }
+    .n-right { grid-column: 3; grid-row: 2; background: #fecaca; }
+    .n-back { grid-column: 4; grid-row: 2; background: #bfdbfe; }
+    .n-left { grid-column: 1; grid-row: 2; background: #fecaca; }
+    .n-top { grid-column: 2; grid-row: 1; background: #bbf7d0; }
+    .n-bottom { grid-column: 2; grid-row: 3; background: #bbf7d0; }
+
+    .highlight {
+      outline: 6px solid #f59e0b;
+      z-index: 20;
+    }
+
+    .info-box {
+      background: #f1f5f9;
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 16px;
+      min-height: 98px;
+      font-size: 19px;
+      line-height: 1.5;
+    }
+
+    .mini-task {
+      margin-top: 20px;
+      background: #f8fafc;
+      border-radius: 20px;
+      padding: 18px;
+      border: 2px dashed #94a3b8;
+    }
+
+    .answer {
+      display: none;
+      background: #ecfdf5;
+      border: 2px solid #86efac;
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 12px;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .labels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .label-card {
+      background: #eff6ff;
+      border: 2px solid #bfdbfe;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .label-card span {
+      display: block;
+      font-size: 32px;
+      color: #2563eb;
+      margin-bottom: 4px;
+    }
+
+    .fold-hint {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 8px;
+      color: #475569;
+    }
+
+    .surface-demo {
+      width: 100%;
+      max-width: 620px;
+    }
+
+    .surface-title, .volume-title {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: #1e3a8a;
+    }
+
+    .face-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .face-card {
+      border: 3px solid #1f2937;
+      border-radius: 18px;
+      padding: 18px 10px;
+      min-height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .blue-face { background: #bfdbfe; }
+    .red-face { background: #fecaca; }
+    .green-face { background: #bbf7d0; }
+
+    .sum-line {
+      margin-top: 18px;
+      background: #fff7ed;
+      border: 2px solid #fdba74;
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      font-size: 21px;
+      font-weight: 800;
+      color: #7c2d12;
+    }
+
+    .volume-demo {
+      width: 100%;
+      max-width: 620px;
+      text-align: center;
+    }
+
+    .volume-picture {
+      width: 100%;
+      max-width: 430px;
+      margin: 8px auto 18px;
+      display: block;
+    }
+
+    .volume-note {
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      border-radius: 16px;
+      padding: 12px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin-top: 10px;
+    }
+
+    .dimension-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .dimension-card {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 12px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .net {
+        transform: scale(0.85);
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      .face-list, .dimension-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Прямоугольный параллелепипед</h1>
+      <p class="subtitle">Развёртка, площадь полной поверхности и объём — наглядно для 5 класса.</p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Определения из учебника</h2>
+        <p><b>Прямоугольный параллелепипед</b> — это объёмная фигура, поверхность которой состоит из <b>6 прямоугольников</b>.</p>
+
+        <div class="important">
+          Противоположные грани прямоугольного параллелепипеда <b>равны</b>.
+        </div>
+
+        <h3>Грани, рёбра и вершины</h3>
+        <ul>
+          <li><b>Грани</b> — это прямоугольники, из которых состоит поверхность параллелепипеда.</li>
+          <li><b>Рёбра</b> — это стороны граней.</li>
+          <li><b>Вершины</b> — это концы рёбер.</li>
+        </ul>
+
+        <div class="labels">
+          <div class="label-card"><span>6</span>граней</div>
+          <div class="label-card"><span>12</span>рёбер</div>
+          <div class="label-card"><span>8</span>вершин</div>
+        </div>
+
+        <h3>Измерения параллелепипеда</h3>
+        <p>Три ребра прямоугольного параллелепипеда, которые сходятся в одной вершине, называют <b>длиной</b>, <b>шириной</b> и <b>высотой</b>.</p>
+        <p>Длина, ширина и высота прямоугольного параллелепипеда называются его <b>измерениями</b>.</p>
+
+        <h3>Что такое развёртка?</h3>
+        <div class="important">
+          <b>Развёртка прямоугольного параллелепипеда</b> — это фигура, составленная из прямоугольников, являющихся его гранями и расположенных определённым образом.
+        </div>
+        <p>Если разрезать поверхность прямоугольного параллелепипеда по некоторым рёбрам, его можно развернуть на плоскости и получить развёртку.</p>
+
+        <h3>Куб</h3>
+        <p><b>Куб</b> — это прямоугольный параллелепипед, у которого все измерения одинаковы.</p>
+        <p>Каждая грань куба — квадрат. Поверхность куба состоит из <b>6 равных квадратов</b>.</p>
+
+        <h3>Площадь полной поверхности</h3>
+        <p><b>Площадь полной поверхности</b> — это сумма площадей всех граней прямоугольного параллелепипеда.</p>
+        <div class="formula-box">S<sub>полн.</sub> = 2 · (a · b + a · c + b · c)</div>
+        <p>Здесь <b>a</b> — длина, <b>b</b> — ширина, <b>c</b> — высота.</p>
+
+        <h3>Объём</h3>
+        <p><b>Объём</b> показывает, сколько кубических единиц помещается внутри фигуры.</p>
+        <div class="formula-box">V = a · b · c</div>
+        <p>Объём измеряют в кубических единицах: см³, дм³, м³.</p>
+      </section>
+
+      <section class="card visual-zone">
+        <h2>Наглядная модель</h2>
+        <div class="buttons">
+          <button class="active" id="btnBox" onclick="showBox()">Объёмная фигура</button>
+          <button id="btnNet" onclick="showNet()">Развёртка</button>
+          <button id="btnSurface" onclick="showSurface()">Площадь поверхности</button>
+          <button id="btnVolume" onclick="showVolume()">Объём</button>
+          <button onclick="toggleRotate()">Вращать фигуру</button>
+        </div>
+
+        <div class="scene-wrap" id="sceneWrap">
+          <div class="cuboid" id="cuboid">
+            <div class="face3d front">передняя<br>грань</div>
+            <div class="face3d back">задняя<br>грань</div>
+            <div class="face3d right">правая<br>грань</div>
+            <div class="face3d left">левая<br>грань</div>
+            <div class="face3d top">верхняя<br>грань</div>
+            <div class="face3d bottom">нижняя<br>грань</div>
+          </div>
+        </div>
+
+        <div class="net-area" id="netArea">
+          <div>
+            <div class="net">
+              <div class="net-face n-left" onclick="selectFace(this, 'Левая грань — боковая. Она соединяется с передней гранью.')">левая<br>грань</div>
+              <div class="net-face n-front" onclick="selectFace(this, 'Передняя грань — центральная грань развёртки.')">передняя<br>грань</div>
+              <div class="net-face n-right" onclick="selectFace(this, 'Правая грань — боковая. Она соединяется с передней гранью.')">правая<br>грань</div>
+              <div class="net-face n-back" onclick="selectFace(this, 'Задняя грань находится напротив передней грани.')">задняя<br>грань</div>
+              <div class="net-face n-top" onclick="selectFace(this, 'Верхняя грань прикреплена сверху к передней грани.')">верхняя<br>грань</div>
+              <div class="net-face n-bottom" onclick="selectFace(this, 'Нижняя грань прикреплена снизу к передней грани.')">нижняя<br>грань</div>
+            </div>
+            <p class="fold-hint">Нажми на любую грань, чтобы увидеть подсказку.</p>
+          </div>
+        </div>
+
+        <div class="surface-area" id="surfaceArea">
+          <div class="surface-demo">
+            <div class="surface-title">Площадь полной поверхности = площади всех 6 граней</div>
+            <div class="face-list">
+              <div class="face-card blue-face">передняя грань<br>a · c</div>
+              <div class="face-card blue-face">задняя грань<br>a · c</div>
+              <div class="face-card red-face">левая грань<br>b · c</div>
+              <div class="face-card red-face">правая грань<br>b · c</div>
+              <div class="face-card green-face">верхняя грань<br>a · b</div>
+              <div class="face-card green-face">нижняя грань<br>a · b</div>
+            </div>
+            <div class="sum-line">S<sub>полн.</sub> = 2 · (a · b + a · c + b · c)</div>
+          </div>
+        </div>
+
+        <div class="volume-area" id="volumeArea">
+          <div class="volume-demo">
+            <div class="volume-title">Объём = сколько кубиков помещается внутри</div>
+            <svg class="volume-picture" viewBox="0 0 430 270" aria-label="Объём прямоугольного параллелепипеда">
+              <defs>
+                <pattern id="frontGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1f2937" stroke-width="2"/>
+                </pattern>
+                <pattern id="topGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1f2937" stroke-width="2"/>
+                </pattern>
+              </defs>
+
+              <polygon points="95,82 255,82 315,42 155,42" fill="#bfdbfe" stroke="#1f2937" stroke-width="3"/>
+              <polygon points="255,82 315,42 315,162 255,202" fill="#93c5fd" stroke="#1f2937" stroke-width="3"/>
+              <rect x="95" y="82" width="160" height="120" fill="#dbeafe" stroke="#1f2937" stroke-width="3"/>
+
+              <g stroke="#1f2937" stroke-width="2">
+                <line x1="135" y1="82" x2="135" y2="202"/>
+                <line x1="175" y1="82" x2="175" y2="202"/>
+                <line x1="215" y1="82" x2="215" y2="202"/>
+                <line x1="95" y1="122" x2="255" y2="122"/>
+                <line x1="95" y1="162" x2="255" y2="162"/>
+
+                <line x1="135" y1="82" x2="195" y2="42"/>
+                <line x1="175" y1="82" x2="235" y2="42"/>
+                <line x1="215" y1="82" x2="275" y2="42"/>
+                <line x1="125" y1="62" x2="285" y2="62"/>
+
+                <line x1="255" y1="122" x2="315" y2="82"/>
+                <line x1="255" y1="162" x2="315" y2="122"/>
+              </g>
+
+              <text x="175" y="232" text-anchor="middle" font-size="22" font-weight="800" fill="#1e3a8a">4 кубика в длину</text>
+              <text x="344" y="126" font-size="20" font-weight="800" fill="#1e3a8a">3</text>
+              <text x="344" y="151" font-size="20" font-weight="800" fill="#1e3a8a">кубика</text>
+              <text x="344" y="176" font-size="20" font-weight="800" fill="#1e3a8a">в высоту</text>
+              <text x="210" y="32" text-anchor="middle" font-size="20" font-weight="800" fill="#1e3a8a">2 кубика в ширину</text>
+            </svg>
+            <div class="volume-note">Всего: 4 · 3 · 2 = 24 кубических единицы</div>
+            <div class="dimension-row">
+              <div class="dimension-card">длина: 4 кубика</div>
+              <div class="dimension-card">ширина: 3 кубика</div>
+              <div class="dimension-card">высота: 2 кубика</div>
+            </div>
+            <div class="sum-line">V = 4 · 3 · 2 = 24 кубика</div>
+          </div>
+        </div>
+
+        <div class="info-box" id="infoBox">
+          Сейчас показан прямоугольный параллелепипед. Это объёмная фигура, похожая на коробку или кирпичик.
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const sceneWrap = document.getElementById('sceneWrap');
+    const netArea = document.getElementById('netArea');
+    const infoBox = document.getElementById('infoBox');
+    const cuboid = document.getElementById('cuboid');
+    const btnBox = document.getElementById('btnBox');
+    const btnNet = document.getElementById('btnNet');
+    const btnSurface = document.getElementById('btnSurface');
+    const btnVolume = document.getElementById('btnVolume');
+    const surfaceArea = document.getElementById('surfaceArea');
+    const volumeArea = document.getElementById('volumeArea');
+
+    function setActive(activeButton) {
+      [btnBox, btnNet, btnSurface, btnVolume].forEach(button => button.classList.remove('active'));
+      activeButton.classList.add('active');
+    }
+
+    function hideAllVisuals() {
+      sceneWrap.style.display = 'none';
+      netArea.style.display = 'none';
+      surfaceArea.style.display = 'none';
+      volumeArea.style.display = 'none';
+    }
+
+    function showBox() {
+      hideAllVisuals();
+      sceneWrap.style.display = 'flex';
+      setActive(btnBox);
+      infoBox.innerHTML = 'Прямоугольный параллелепипед — объёмная фигура. Его поверхность состоит из 6 прямоугольных граней.';
+    }
+
+    function showNet() {
+      hideAllVisuals();
+      netArea.style.display = 'flex';
+      setActive(btnNet);
+      infoBox.innerHTML = '<b>Развёртка</b> показывает все 6 граней на плоскости. Если согнуть её по линиям рёбер, получится параллелепипед.';
+    }
+
+    function showSurface() {
+      hideAllVisuals();
+      surfaceArea.style.display = 'flex';
+      setActive(btnSurface);
+      infoBox.innerHTML = '<b>Площадь полной поверхности</b> — это сумма площадей всех 6 граней. Нужно найти площадь каждой грани и сложить.';
+    }
+
+    function showVolume() {
+      hideAllVisuals();
+      volumeArea.style.display = 'flex';
+      setActive(btnVolume);
+      infoBox.innerHTML = '<b>Объём</b> показывает, сколько кубических единиц помещается внутри фигуры. Для прямоугольного параллелепипеда: V = a · b · c.';
+    }
+
+    function toggleRotate() {
+      cuboid.classList.toggle('auto');
+      showBox();
+      if (cuboid.classList.contains('auto')) {
+        infoBox.innerHTML = 'Фигура вращается. Видно, что у неё есть передняя, задняя, левая, правая, верхняя и нижняя грани.';
+      } else {
+        infoBox.innerHTML = 'Вращение остановлено. Видны грани прямоугольного параллелепипеда.';
+      }
+    }
+
+    function selectFace(element, text) {
+      document.querySelectorAll('.net-face').forEach(face => face.classList.remove('highlight'));
+      element.classList.add('highlight');
+      infoBox.innerHTML = text;
+    }
+
+    function toggleAnswer() {
+      const answer = document.getElementById('answer');
+      answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+</body>
+</html>
